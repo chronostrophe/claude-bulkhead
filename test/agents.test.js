@@ -138,6 +138,12 @@ const SHAPES = {
     proc(1, 0, 'acli', '/usr/local/bin/acli rovodev run'),
     proc(1, 0, 'acli.exe', 'acli.exe "rovodev" "run"'),
   ],
+  kiro: [
+    proc(1, 0, 'kiro-cli', '/home/dev/.local/bin/kiro-cli chat'),
+    proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
+    proc(1, 0, 'kiro-cli-term', '/home/dev/.local/bin/kiro-cli-term'),
+    proc(1, 0, 'kiro-cli.exe', '"C:\\Users\\dev\\.local\\bin\\kiro-cli.exe" chat'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -198,6 +204,10 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'rovo-helper', 'rovo-helper run'),
     proc(1, 0, 'rovo', 'rovo runbook'),
     proc(1, 0, 'rovo.exe', 'rovo.exe "runbook"'),
+    proc(1, 0, 'Kiro', '/Applications/Kiro.app/Contents/MacOS/Kiro'),
+    proc(1, 0, 'kiro', '/usr/local/bin/kiro'),
+    proc(1, 0, 'kiro-cli-helper', 'kiro-cli-helper --serve'),
+    proc(1, 0, 'bash', 'bash -c "kiro-cli chat"'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -211,6 +221,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('vibe'), 'Mistral Vibe')
   assert.strictEqual(agentLabel('continue'), 'Continue')
   assert.strictEqual(agentLabel('rovo'), 'Rovo')
+  assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
@@ -245,6 +256,16 @@ test('an agent is installed when its folder exists, also under XDG_CONFIG_HOME',
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.continue']), {}), ['continue'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.rovo']), {}), ['rovo'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.rovodev']), {}), ['rovo'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.kiro']), {}), ['kiro'])
+  assert.deepStrictEqual(installedAgents(home, has(['/work/kiro-home']), { KIRO_HOME: '/work/kiro-home' }), ['kiro'])
+})
+
+test('kiro-cli and its kiro-cli-chat child count as one session', () => {
+  const procs = [
+    proc(20, 1, 'kiro-cli', '/home/dev/.local/bin/kiro-cli chat'),
+    proc(21, 20, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
+  ]
+  assert.deepStrictEqual(sessionRoots(procs).map(r => [r.proc.pid, r.agent]), [[20, 'kiro']])
 })
 
 test('Rovo Dev and its ACLI launcher count as one session', () => {

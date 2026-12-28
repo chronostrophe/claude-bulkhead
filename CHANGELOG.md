@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Bulkhead recognizes Kiro CLI sessions (`kiro-cli`, `kiro-cli-chat`, `kiro-cli-term`) in status and session ownership checks.
+
 ## 0.5.5 - 2026-12-23
 
 ### Added

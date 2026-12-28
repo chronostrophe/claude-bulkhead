@@ -161,6 +161,13 @@ const AGENTS = {
     match: isRovo,
     dirs: ['.rovo', '.rovodev'],
   },
+  kiro: {
+    label: 'Kiro CLI',
+    // kiro-cli launches kiro-cli-chat (and kiro-cli-term); the Kiro editor is not matched
+    match: p => nameIs(p, /^kiro-cli(?:-chat|-term)?(?:\.exe)?$/i),
+    dirs: ['.kiro'],
+    homeEnv: 'KIRO_HOME',
+  },
 }
 
 // Names of the agents other than Claude Code (and of the ones that only have a hook, no CLI).
