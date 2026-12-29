@@ -169,6 +169,14 @@ const AGENTS = {
     dirs: ['.kiro'],
     homeEnv: 'KIRO_HOME',
   },
+  codebuddy: {
+    label: 'CodeBuddy Code',
+    // @tencent-ai/codebuddy-code publishes codebuddy, codebuddy-code, and cbc (all bin/codebuddy).
+    // Helper bins (cbc-prewarm, codebuddy-lowmem, codebuddy-acp-server) are excluded.
+    match: p => nameIs(p, /^(?:codebuddy(?:-code)?|cbc)(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@tencent-ai[\\/]codebuddy-code[\\/]bin[\\/]codebuddy(?:\.[cm]?js)?(?=["']?(?:\s|$))/.test(p.cmd) || script('(?:codebuddy(?:-code)?|cbc)').test(p.cmd))),
+    dirs: ['.codebuddy'],
+    homeEnv: 'CODEBUDDY_CONFIG_DIR',
+  },
 }
 
 // Names of the agents other than Claude Code (and of the ones that only have a hook, no CLI).

@@ -89,6 +89,7 @@ Each row was checked against the agent's own documentation or source (links belo
 | Continue CLI | none (not set up by bulkhead) | none | nothing, sessions only | `cn`, `cn.exe`, or `node .../@continuedev/cli/dist/cn.js` |
 | Rovo CLI | none (not set up by bulkhead) | none | nothing, sessions only | `rovo`, `rovo --restore`, `rovo run`, `rovodev run`, `atlassian_cli_rovodev run` or `acli rovodev run` |
 | Kiro CLI | none (not set up by bulkhead) | none | nothing, sessions only | `kiro-cli`, `kiro-cli-chat` (with or without `.exe`); not `kiro-cli-term`, which wraps every shell when Kiro's shell integration is on |
+| CodeBuddy Code | none (not set up by bulkhead) | none | nothing, sessions only | `codebuddy`, `codebuddy-code`, `cbc` (with or without `.exe`), or `node .../@tencent-ai/codebuddy-code/bin/codebuddy`; not `cbc-prewarm`, `codebuddy-lowmem`, or `codebuddy-acp-server` |
 
 The opencode, Amp and Pi rows install a small plugin, because those agents extend through code, not through a command. The plugin pipes `{ command, cwd, session_id }` to `bulkhead hook --agent opencode|amp|pi` and turns exit code 2 into the agent's own rejection. Pi's extension runs the hook as a child process without blocking Pi while it waits.
 
@@ -122,6 +123,7 @@ Goose, Crush, Aider, Kilo Code, OpenHands, Mistral Vibe, Continue CLI, Rovo CLI 
 - Continue CLI: [`@continuedev/cli` npm package](https://www.npmjs.com/package/@continuedev/cli) (`bin: { "cn": "dist/cn.js" }`) and [Continue CLI documentation](https://docs.continue.dev/cli/overview) (shares `~/.continue/` configuration directory).
 - The [Rovo CLI launch instructions](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta) cover `rovo`, the earlier `acli rovodev run` command and the `~/.rovo` and `~/.rovodev` folders. The [Unix installer](https://acli.atlassian.com/plugins/rovodev/install) and [Windows installer](https://acli.atlassian.com/plugins/rovodev/install.ps1) show the launcher and bundled executable names.
 - Kiro CLI: [official CLI documentation](https://kiro.dev/docs/cli/), the [install script](https://cli.kiro.dev/install) (`kiro-cli` and `kiro-cli-chat`) and the [themes page](https://kiro.dev/docs/cli/terminal-ui/themes/) (`~/.kiro/`, or `$KIRO_HOME`). `kiro-cli-term` is the shell wrapper described in [kirodotdev/Kiro#5711](https://github.com/kirodotdev/Kiro/issues/5711) and [#12166](https://github.com/kirodotdev/Kiro/issues/12166).
+- CodeBuddy Code: [`@tencent-ai/codebuddy-code` npm package (`2.192.0`)](https://www.npmjs.com/package/@tencent-ai/codebuddy-code) (`bin` entries `codebuddy`, `codebuddy-code`, and `cbc` → `bin/codebuddy`; helper bins `cbc-prewarm`, `codebuddy-lowmem`, and `codebuddy-acp-server` excluded), with global config in `~/.codebuddy` (`$CODEBUDDY_CONFIG_DIR`).
 
 The process patterns come from each package's published `bin` entry and the launcher source (`codex-cli/bin/codex.js`, Gemini's `relaunch.ts`) and install script, not from running the agents. If an agent's launcher changes and a session is not listed in `bulkhead status`, the guards for it still work; only the cross-session ownership for that agent is missing.
 

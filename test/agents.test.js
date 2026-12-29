@@ -143,6 +143,13 @@ const SHAPES = {
     proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
     proc(1, 0, 'kiro-cli.exe', '"C:\\Users\\dev\\.local\\bin\\kiro-cli.exe" chat'),
   ],
+  codebuddy: [
+    proc(1, 0, 'codebuddy', '/usr/local/bin/codebuddy'),
+    proc(1, 0, 'codebuddy-code', '/usr/local/bin/codebuddy-code'),
+    proc(1, 0, 'cbc', 'cbc --version'),
+    proc(1, 0, 'codebuddy.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\codebuddy.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@tencent-ai/codebuddy-code/bin/codebuddy'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -209,6 +216,11 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'kiro-cli-term', '/home/dev/.local/bin/kiro-cli-term'),
     proc(1, 0, 'kiro-cli-term', 'bash (kiro-cli-term)'),
     proc(1, 0, 'bash', 'bash -c "kiro-cli chat"'),
+    proc(1, 0, 'cbc-prewarm', '/usr/local/bin/cbc-prewarm'),
+    proc(1, 0, 'codebuddy-lowmem', '/usr/local/bin/codebuddy-lowmem'),
+    proc(1, 0, 'codebuddy-acp-server', '/usr/local/bin/codebuddy-acp-server'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@tencent-ai/codebuddy-code/bin/cbc-prewarm'),
+    proc(1, 0, 'bash', 'bash -c "codebuddy"'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -223,6 +235,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('continue'), 'Continue')
   assert.strictEqual(agentLabel('rovo'), 'Rovo')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
+  assert.strictEqual(agentLabel('codebuddy'), 'CodeBuddy Code')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
@@ -259,6 +272,8 @@ test('an agent is installed when its folder exists, also under XDG_CONFIG_HOME',
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.rovodev']), {}), ['rovo'])
   assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.kiro']), {}), ['kiro'])
   assert.deepStrictEqual(installedAgents(home, has(['/work/kiro-home']), { KIRO_HOME: '/work/kiro-home' }), ['kiro'])
+  assert.deepStrictEqual(installedAgents(home, has(['/home/dev/.codebuddy']), {}), ['codebuddy'])
+  assert.deepStrictEqual(installedAgents(home, has(['/work/cb-home']), { CODEBUDDY_CONFIG_DIR: '/work/cb-home' }), ['codebuddy'])
 })
 
 test('kiro-cli and its kiro-cli-chat child count as one session', () => {
