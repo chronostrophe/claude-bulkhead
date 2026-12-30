@@ -169,6 +169,14 @@ const AGENTS = {
     dirs: ['.kiro'],
     homeEnv: 'KIRO_HOME',
   },
+  qoder: {
+    label: 'Qoder CLI',
+    // @qoder-ai/qodercli publishes `qoder` (bundle/qoder-npm-dispatcher.cjs) and `qodercli` (bundle/qodercli.js).
+    // Do not match the bare `Qoder` process name so the Qoder desktop editor is left alone.
+    match: p => nameIs(p, /^qodercli(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@qoder-ai[\\/]qodercli[\\/]bundle[\\/](?:qoder-npm-dispatcher\.cjs|qodercli\.js)(?=["']?(?:\s|$))/.test(p.cmd) || script('qodercli').test(p.cmd))),
+    dirs: ['.qoder'],
+    homeEnv: 'QODER_CONFIG_DIR',
+  },
 }
 
 // Names of the agents other than Claude Code (and of the ones that only have a hook, no CLI).

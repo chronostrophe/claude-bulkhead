@@ -143,6 +143,13 @@ const SHAPES = {
     proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
     proc(1, 0, 'kiro-cli.exe', '"C:\\Users\\dev\\.local\\bin\\kiro-cli.exe" chat'),
   ],
+  qoder: [
+    proc(1, 0, 'qodercli', '/home/dev/.local/bin/qodercli'),
+    proc(1, 0, 'qodercli.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\qodercli.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@qoder-ai/qodercli/bundle/qoder-npm-dispatcher.cjs'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@qoder-ai/qodercli/bundle/qodercli.js'),
+    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@qoder-ai\\qodercli\\bundle\\qoder-npm-dispatcher.cjs"'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -209,6 +216,11 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'kiro-cli-term', '/home/dev/.local/bin/kiro-cli-term'),
     proc(1, 0, 'kiro-cli-term', 'bash (kiro-cli-term)'),
     proc(1, 0, 'bash', 'bash -c "kiro-cli chat"'),
+    proc(1, 0, 'Qoder', '/Applications/Qoder.app/Contents/MacOS/Qoder'),
+    proc(1, 0, 'Qoder Helper', '/Applications/Qoder.app/Contents/Frameworks/Qoder Helper.app/Contents/MacOS/Qoder Helper --type=renderer'),
+    proc(1, 0, 'qoder', '/usr/local/bin/qoder'),
+    proc(1, 0, 'qodercli-helper', 'qodercli-helper --serve'),
+    proc(1, 0, 'node', 'node /home/dev/app/qodercli-utils.js'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -223,6 +235,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('continue'), 'Continue')
   assert.strictEqual(agentLabel('rovo'), 'Rovo')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
+  assert.strictEqual(agentLabel('qoder'), 'Qoder CLI')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
