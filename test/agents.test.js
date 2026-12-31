@@ -143,6 +143,12 @@ const SHAPES = {
     proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
     proc(1, 0, 'kiro-cli.exe', '"C:\\Users\\dev\\.local\\bin\\kiro-cli.exe" chat'),
   ],
+  auggie: [
+    proc(1, 0, 'auggie', '/home/dev/.local/bin/auggie'),
+    proc(1, 0, 'auggie.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\auggie.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@augmentcode/auggie/auggie-v2.mjs'),
+    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@augmentcode\\auggie\\auggie-v2.mjs"'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -193,6 +199,8 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'vibe-helper', 'vibe-helper --serve'),
     proc(1, 0, 'python3', 'python3 -m vibe_tools'),
     proc(1, 0, 'cn-helper', 'cn-helper --serve'),
+    proc(1, 0, 'auggie-helper', 'auggie-helper --serve'),
+    proc(1, 0, 'node', 'node /home/dev/app/auggie-utils.js'),
     proc(1, 0, 'node', 'node /home/dev/app/cn-utils.js'),
     proc(1, 0, 'rovo', 'rovo auth login'),
     proc(1, 0, 'rovo', 'rovo --restore-config'),

@@ -169,6 +169,12 @@ const AGENTS = {
     dirs: ['.kiro'],
     homeEnv: 'KIRO_HOME',
   },
+  auggie: {
+    label: 'Auggie CLI',
+    // @augmentcode/auggie publishes `auggie` -> `auggie-v2.mjs` (runs under Node); config lives in ~/.augment.
+    match: p => nameIs(p, /^auggie(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@augmentcode[\\/]auggie[\\/]/.test(p.cmd) || script('auggie(?:-v2)?').test(p.cmd))),
+    dirs: ['.augment'],
+  },
 }
 
 // Names of the agents other than Claude Code (and of the ones that only have a hook, no CLI).
