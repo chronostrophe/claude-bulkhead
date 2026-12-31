@@ -169,6 +169,13 @@ const AGENTS = {
     dirs: ['.kiro'],
     homeEnv: 'KIRO_HOME',
   },
+  letta: {
+    label: 'Letta Code',
+    // @letta-ai/letta-code publishes bin `letta` -> dist/letta.js
+    match: p => nameIs(p, /^letta(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@letta-ai[\\/]letta-code[\\/]/.test(p.cmd) || script('letta').test(p.cmd))),
+    dirs: ['.letta'],
+    homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
+  },
 }
 
 // Names of the agents other than Claude Code (and of the ones that only have a hook, no CLI).

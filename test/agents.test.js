@@ -143,6 +143,12 @@ const SHAPES = {
     proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
     proc(1, 0, 'kiro-cli.exe', '"C:\\Users\\dev\\.local\\bin\\kiro-cli.exe" chat'),
   ],
+  letta: [
+    proc(1, 0, 'letta', '/home/dev/.local/bin/letta'),
+    proc(1, 0, 'letta.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\letta.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@letta-ai/letta-code/dist/letta.js'),
+    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@letta-ai\\letta-code\\dist\\letta.js"'),
+  ],
 }
 
 test('recognizes each agent CLI as the process the platform shows', () => {
@@ -209,6 +215,9 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'kiro-cli-term', '/home/dev/.local/bin/kiro-cli-term'),
     proc(1, 0, 'kiro-cli-term', 'bash (kiro-cli-term)'),
     proc(1, 0, 'bash', 'bash -c "kiro-cli chat"'),
+    proc(1, 0, 'letta-helper', 'letta-helper --serve'),
+    proc(1, 0, 'node', 'node /home/dev/app/letta-utils.js'),
+    proc(1, 0, 'vim', 'vim letta.md'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -223,6 +232,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('continue'), 'Continue')
   assert.strictEqual(agentLabel('rovo'), 'Rovo')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
+  assert.strictEqual(agentLabel('letta'), 'Letta Code')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
